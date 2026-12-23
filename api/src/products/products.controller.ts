@@ -1,0 +1,28 @@
+import { Controller, Get } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { ProductsService } from './products.service';
+
+/**
+ * TODO (you implement): the REST endpoints from the brief.
+ *   POST   /products                    create (409 on duplicate SKU)
+ *   GET    /products                    list with ?category= ?search= ?inStock=
+ *   GET    /products/low-stock          ?threshold=5   <-- declare BEFORE :id
+ *   GET    /products/:id                one (404 if missing)
+ *   PATCH  /products/:id                partial update
+ *   DELETE /products/:id                delete (404 if missing)
+ *   POST   /products/:id/adjust-stock   body { delta: number }
+ *
+ * Keep logic in the service. Declare fixed paths (summary / low-stock / stats)
+ * BEFORE the /:id route so they are not captured by it.
+ */
+@ApiTags('products')
+@Controller('products')
+export class ProductsController {
+  constructor(private readonly productsService: ProductsService) {}
+
+  // Sample route so the server boots and Swagger shows something. Replace as you build.
+  @Get('ping')
+  ping() {
+    return this.productsService.ping();
+  }
+}

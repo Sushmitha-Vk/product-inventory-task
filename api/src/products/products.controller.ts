@@ -33,6 +33,21 @@ export class ProductsController {
     return this.productsService.create(dto);
   }
 
+  @Get()
+  findAll(
+    @Query('category') category?: string,
+    @Query('search') search?: string,
+    @Query('inStock') inStock?: string,
+  ) {
+    return this.productsService.findAll(category, search, inStock);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.productsService.findOne(id);
+  }
+
+
 
 
 }

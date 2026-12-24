@@ -3,6 +3,23 @@
 This repo is pre-wired so you can start building the **feature**, not the setup.
 Read your task brief for the full requirements and marking scheme.
 
+
+///////
+## Short implementation notes
+
+- Full-stack application built with **NestJS** for the API and **Angular 20** for the web app.
+- SQLite database is integrated through **TypeORM** and is automatically created as `data.sqlite`.
+- Global validation, CORS for `http://localhost:4200`, and Swagger documentation at `http://localhost:3000/api` are configured.
+- The API has a products feature with entity, DTO, service, and controller stubs and a sample `GET /products/ping` endpoint.
+- Angular uses standalone components, the Router, `HttpClient`, and a typed `ApiService` for API communication.
+- The main work is to complete TODO items in the product entity, validated DTOs, business logic, controller routes, and Angular feature screens.
+- Angular features include the product list, filters, form, detail route, and loading, error, and success states.
+- Run the API on port `3000` with `npm run start:dev` and the web app on port `4200` with `npm start`.
+- Node.js LTS 20 or 22 is required.
+- Commit changes regularly and add an AI-usage note describing where AI helped and where it was incorrect.
+
+//
+
 ## What's already done for you
 
 **API (`/api`, NestJS + TypeORM + SQLite)**
@@ -22,8 +39,7 @@ Read your task brief for the full requirements and marking scheme.
 ## What you implement
 Everything marked `TODO`: the entity columns, the validated DTOs, the service logic
 (including the business-logic endpoint from your brief), the controller routes, and the
-Angular feature (list, filters, form, detail route, states). Remove the `ping`/Home
-samples once your real feature works.
+Angular feature (list, filters, form, detail route, states). 
 
 ## Run it
 

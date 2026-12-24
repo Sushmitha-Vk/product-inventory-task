@@ -97,6 +97,18 @@ export class ProductsService {
     return await this.repo.remove(product);
   }
 
+  async adjustStock(id: string, delta: number) {
+    const product = await this.findOne(id);
+
+    if (product.quantity + delta < 0) {
+      throw new BadRequestException('Stock cannot be negative');
+    }
+
+    product.quantity = product.quantity + delta;
+
+    return await this.repo.save(product);
+  }
+
 
 
 

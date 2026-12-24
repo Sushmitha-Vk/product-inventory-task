@@ -50,4 +50,26 @@ export class ProductsService {
     return await this.repo.save(product);
   }
 
+  async findAll(category?: string, search?: string, inStock?: string) {
+    const query = this.repo.createQueryBuilder('product');
+
+    if (category) {
+      query.andWhere('product.category = :category', { category });
+    }
+
+    if (search) {
+      query.andWhere(
+        '(product.name LIKE :search OR product.sku LIKE :search)',
+        { search: `%${search}%` }
+      );
+    }
+
+    if (inStock === 'true') {
+      query.andWhere('product.quantity > 0');
+    }
+
+    return await query.getMany();
+  }
+
+
 }

@@ -28,5 +28,11 @@ export class ProductsController {
   //   return this.productsService.ping();
   // }
 
+  @Post()
+  create(@Body() dto: CreateProductDto) {
+    return this.productsService.create(dto);
+  }
+
+
 
 }

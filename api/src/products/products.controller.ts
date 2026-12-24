@@ -42,6 +42,13 @@ export class ProductsController {
     return this.productsService.findAll(category, search, inStock);
   }
 
+
+  @Get('low-stock')
+  lowStock(@Query('threshold') threshold: string = '5') {
+    return this.productsService.lowStock(Number(threshold));
+  }
+
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.productsService.findOne(id);
@@ -67,10 +74,6 @@ export class ProductsController {
     return this.productsService.adjustStock(id, delta);
   }
 
-  @Get('low-stock')
-  lowStock(@Query('threshold') threshold: string = '5') {
-    return this.productsService.lowStock(Number(threshold));
-  }
 
 
 

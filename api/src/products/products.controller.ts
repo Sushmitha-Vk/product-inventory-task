@@ -1,6 +1,8 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { ProductsService } from './products.service';
+import { CreateProductDto } from './dto/create-product.dto';
+import { UpdateProductDto } from './dto/update-product.dto';
 
 /**
  * TODO (you implement): the REST endpoints from the brief.
@@ -18,11 +20,13 @@ import { ProductsService } from './products.service';
 @ApiTags('products')
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(private readonly productsService: ProductsService) { }
 
   // Sample route so the server boots and Swagger shows something. Replace as you build.
-  @Get('ping')
-  ping() {
-    return this.productsService.ping();
-  }
+  // @Get('ping')
+  // ping() {
+  //   return this.productsService.ping();
+  // }
+
+
 }

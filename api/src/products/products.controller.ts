@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -62,7 +62,7 @@ export class ProductsController {
   @Post(':id/adjust-stock')
   adjustStock(
     @Param('id') id: string,
-    @Body('delta') delta: number,
+    @Body('delta', ParseIntPipe) delta: number,
   ) {
     return this.productsService.adjustStock(id, delta);
   }

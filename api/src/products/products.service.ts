@@ -86,11 +86,20 @@ export class ProductsService {
   async update(id: string, dto: UpdateProductDto) {
     const product = await this.findOne(id);
 
+    if (dto.sku) {
+      const existingProduct = await this.repo.findOne({
+        where: { sku: dto.sku }
+      });
+
+      if (existingProduct && existingProduct.id !== id) {
+        throw new ConflictException('SKU already exists');
+      }
+    }
+
     Object.assign(product, dto);
 
     return await this.repo.save(product);
   }
-
   async remove(id: string) {
     const product = await this.findOne(id);
 

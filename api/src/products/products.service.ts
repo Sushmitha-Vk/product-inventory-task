@@ -110,6 +110,14 @@ export class ProductsService {
   }
 
 
+  async lowStock(threshold: number = 5) {
+    return await this.repo.find({
+      where: {
+        quantity: LessThanOrEqual(threshold)
+      }
+    });
+  }
+
 
 
 

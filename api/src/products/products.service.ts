@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { LessThanOrEqual, Repository } from 'typeorm';
+import { LessThanOrEqual, MoreThanOrEqual, Repository } from 'typeorm';
 import { Product } from './product.entity';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
@@ -107,15 +107,22 @@ export class ProductsService {
   }
 
   async adjustStock(id: string, delta: number) {
-    const product = await this.findOne(id);
+    if (!Number.isInteger(delta)) {
+      throw new BadRequestException('Delta must be an integer');
+    }
 
-    if (product.quantity + delta < 0) {
+    const result = await this.repo.decrement(
+      { id, quantity: MoreThanOrEqual(-delta) },
+      'quantity',
+      -delta
+    );
+
+    if (result.affected === 0) {
+      await this.findOne(id);
       throw new BadRequestException('Stock cannot be negative');
     }
 
-    product.quantity = product.quantity + delta;
-
-    return await this.repo.save(product);
+    return await this.findOne(id);
   }
 
 

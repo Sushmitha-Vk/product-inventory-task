@@ -11,8 +11,16 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./features/home/home').then((m) => m.Home),
+    redirectTo: 'products',
+    pathMatch: 'full',
   },
-  // TODO: your list + detail routes here
-  { path: '**', redirectTo: '' },
+  {
+    path: 'products',
+    loadComponent: () =>
+      import('./features/products/product-list')
+        .then((m) => m.ProductList),
+  },
+  { path: '**', redirectTo: 'products' },
 ];
+
+

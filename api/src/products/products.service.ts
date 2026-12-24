@@ -83,5 +83,14 @@ export class ProductsService {
     return product;
   }
 
+  async update(id: string, dto: UpdateProductDto) {
+    const product = await this.findOne(id);
+
+    Object.assign(product, dto);
+
+    return await this.repo.save(product);
+  }
+
+
 
 }

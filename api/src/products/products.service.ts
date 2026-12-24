@@ -91,6 +91,14 @@ export class ProductsService {
     return await this.repo.save(product);
   }
 
+  async remove(id: string) {
+    const product = await this.findOne(id);
+
+    return await this.repo.remove(product);
+  }
+
+
+
 
 
 }

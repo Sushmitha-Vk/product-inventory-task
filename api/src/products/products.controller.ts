@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiQuery, ApiResponse, ApiTags, ApiBody } from '@nestjs/swagger';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
@@ -71,15 +71,22 @@ export class ProductsController {
   remove(@Param('id') id: string) {
     return this.productsService.remove(id);
   }
-
   @Post(':id/adjust-stock')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        delta: { type: 'integer', example: 5 },
+      },
+      required: ['delta'],
+    },
+  })
   adjustStock(
     @Param('id') id: string,
-    @Body('delta', ParseIntPipe) delta: number,
+    @Body('delta') delta: number,
   ) {
     return this.productsService.adjustStock(id, delta);
   }
-
 
 
 

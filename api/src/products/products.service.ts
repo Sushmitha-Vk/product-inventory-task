@@ -25,10 +25,10 @@ export class ProductsService {
   // Sample so the app boots and you can confirm the repo is wired:
 
 
-  // async ping(): Promise<{ ok: true; count: number }> {
-  //   const count = await this.repo.count();
-  //   return { ok: true, count };
-  // }
+  async ping(): Promise<{ ok: true; count: number }> {
+    const count = await this.repo.count();
+    return { ok: true, count };
+  }
 
 
   constructor(
@@ -133,8 +133,4 @@ export class ProductsService {
       }
     });
   }
-
-
-
-
 }

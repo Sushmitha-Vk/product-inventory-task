@@ -3,14 +3,17 @@
 // plus @ApiProperty() from @nestjs/swagger so it shows in Swagger.
 //
 
-import { ApiProperty } from "@nestjs/swagger";
-import { IsNotEmpty } from "class-validator/types/decorator/common/IsNotEmpty";
-import { Min } from "class-validator/types/decorator/number/Min";
-import { Length } from "class-validator/types/decorator/string/Length";
-import { Matches } from "class-validator/types/decorator/string/Matches";
-import { IsInt } from "class-validator/types/decorator/typechecker/IsInt";
-import { IsNumber } from "class-validator/types/decorator/typechecker/IsNumber";
-import { IsString } from "class-validator/types/decorator/typechecker/IsString";
+import {
+  IsNotEmpty,
+  Min,
+  Length,
+  Matches,
+  IsInt,
+  IsNumber,
+  IsString,
+} from 'class-validator';
+
+import { ApiProperty } from '@nestjs/swagger';
 
 // Add fields for: name, sku, category, price, quantity
 export class CreateProductDto {
@@ -32,6 +35,8 @@ export class CreateProductDto {
   @IsString()
   @IsNotEmpty()
   category!: string;
+
+
 
   @ApiProperty()
   @IsNumber({ maxDecimalPlaces: 2 })

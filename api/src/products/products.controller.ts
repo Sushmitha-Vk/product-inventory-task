@@ -23,10 +23,10 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) { }
 
   // Sample route so the server boots and Swagger shows something. Replace as you build.
-  // @Get('ping')
-  // ping() {
-  //   return this.productsService.ping();
-  // }
+  @Get('ping')
+  ping() {
+    return this.productsService.ping();
+  }
 
   @Post()
   @ApiOperation({ summary: 'Create a new product' })

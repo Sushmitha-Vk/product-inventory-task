@@ -67,6 +67,12 @@ export class ProductsController {
     return this.productsService.adjustStock(id, delta);
   }
 
+  @Get('low-stock')
+  lowStock(@Query('threshold') threshold: string = '5') {
+    return this.productsService.lowStock(Number(threshold));
+  }
+
+
 
 
 

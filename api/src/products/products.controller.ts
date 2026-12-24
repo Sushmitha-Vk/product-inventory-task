@@ -59,6 +59,15 @@ export class ProductsController {
     return this.productsService.remove(id);
   }
 
+  @Post(':id/adjust-stock')
+  adjustStock(
+    @Param('id') id: string,
+    @Body('delta') delta: number,
+  ) {
+    return this.productsService.adjustStock(id, delta);
+  }
+
+
 
 
 

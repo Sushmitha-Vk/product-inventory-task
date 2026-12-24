@@ -71,5 +71,17 @@ export class ProductsService {
     return await query.getMany();
   }
 
+  async findOne(id: string) {
+    const product = await this.repo.findOne({
+      where: { id }
+    });
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
+    return product;
+  }
+
 
 }
